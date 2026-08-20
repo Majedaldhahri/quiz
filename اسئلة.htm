@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المسابقة العائلية 🎉</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, #6c35a8, transparent 35%),
+        radial-gradient(circle at bottom left, #087f8c, transparent 35%),
+        linear-gradient(135deg, #12002b, #09001a);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 95%;
+    max-width: 900px;
+    padding: 25px;
+}
+
+/* الشاشة الرئيسية */
+
+.start-screen,
+.quiz-box,
+.result-screen {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.45);
+}
+
+.start-screen {
+    text-align: center;
+}
+
+.logo {
+    font-size: 70px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 10px 0;
+    font-weight: 900;
+}
+
+.subtitle {
+    font-size: 20px;
+    opacity: .85;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.start-btn,
+.restart-btn {
+    background: linear-gradient(135deg,#ffca28,#ff6f00);
+    color: white;
+    padding: 16px 45px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 800;
+    box-shadow: 0 8px 25px rgba(255,111,0,.4);
+    transition: .3s;
+}
+
+.start-btn:hover,
+.restart-btn:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+/* الكويز */
+
+.quiz-box {
+    display: none;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.progress-text {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.score {
+    background: rgba(255,193,7,.2);
+    border: 1px solid #ffc107;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: #ffd54f;
+    font-weight: 800;
+}
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg,#00e5ff,#ffca28);
+    transition: width .4s;
+}
+
+.question-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.35);
+}
+
+.question {
+    font-size: 29px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.answer {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.1);
+    border: 2px solid rgba(255,255,255,.15);
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.answer:hover {
+    background: rgba(255,255,255,.2);
+    transform: translateY(-3px);
+}
+
+.answer.correct {
+    background: rgba(0,200,83,.8);
+    border-color: #00e676;
+}
+
+.answer.wrong {
+    background: rgba(244,67,54,.8);
+    border-color: #ff5252;
+}
+
+.timer {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffd54f;
+    margin-bottom: 15px;
+}
+
+/* النتيجة */
+
+.result-screen {
+    display: none;
+    text-align: center;
+}
+
+.result-icon {
+    font-size: 90px;
+}
+
+.final-score {
+    font-size: 65px;
+    font-weight: 900;
+    color: #ffd54f;
+}
+
+.result-message {
+    font-size: 24px;
+    margin: 15px 0 30px;
+}
+
+/* زر الموسيقى */
+
+.music-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 23px;
+    border: 1px solid rgba(255,255,255,.3);
+    z-index: 10;
+}
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: fall 3s linear forwards;
+    z-index: 100;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:650px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .start-screen,
+    .quiz-box,
+    .result-screen {
+        padding: 22px;
+    }
+
+    .question {
+        font-size: 23px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .question-image {
+        height: 200px;
+    }
+
+    .final-score {
+        font-size: 50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- زر الموسيقى -->
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">🔇</button>
+
+<div class="container">
+
+    <!-- البداية -->
+
+    <div class="start-screen" id="startScreen">
+
+        <div class="logo">🎉</div>
+
+        <h1>المسابقة العائلية</h1>
+
+        <div class="subtitle">
+            هل أنتم مستعدون للتحدي؟ 🔥
+            <br>
+            10 أسئلة • سرعة • ذكاء • ضحك
+        </div>
+
+        <button class="start-btn" onclick="startQuiz()">
+            🚀 ابدأ المسابقة
+        </button>
+
+    </div>
+
+
+    <!-- المسابقة -->
+
+    <div class="quiz-box" id="quizBox">
+
+        <div class="top-bar">
+
+            <div class="progress-text">
+                السؤال <span id="questionNumber">1</span> من 10
+            </div>
+
+            <div class="score">
+                🏆 <span id="score">0</span>
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="timer">
+            ⏱️ <span id="timer">15</span>
+        </div>
+
+        <img
+            id="questionImage"
+            class="question-image"
+            src=""
+            alt="صورة السؤال"
+        >
+
+        <div class="question" id="question">
+            السؤال هنا
+        </div>
+
+        <div class="answers" id="answers"></div>
+
+    </div>
+
+
+    <!-- النتيجة -->
+
+    <div class="result-screen" id="resultScreen">
+
+        <div class="result-icon" id="resultIcon">
+            🏆
+        </div>
+
+        <h1>انتهت المسابقة! 🎉</h1>
+
+        <div class="final-score">
+            <span id="finalScore">0</span> / 10
+        </div>
+
+        <div class="result-message" id="resultMessage">
+            رائع جدًا!
+        </div>
+
+        <button class="restart-btn" onclick="location.reload()">
+            🔄 العب مرة أخرى
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- موسيقى حماسية مجانية -->
+<audio id="music" loop>
+    <source
+        src="https://cdn.pixabay.com/audio/2022/03/15/audio_8b1f3c6e6b.mp3"
+        type="audio/mpeg">
+</audio>
+
+
+<script>
+
+const questions = [
+
+    {
+        question: "ما هو أكبر كوكب في المجموعة الشمسية؟",
+        image: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "الأرض",
+            "المريخ",
+            "المشتري",
+            "زحل"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "كم عدد أيام الأسبوع؟",
+        image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "5 أيام",
+            "6 أيام",
+            "7 أيام",
+            "8 أيام"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "ما الحيوان المعروف بأنه ملك الغابة؟",
+        image: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "النمر",
+            "الأسد",
+            "الفيل",
+            "الدب"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "ما عاصمة المملكة العربية السعودية؟",
+        image: "https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "جدة",
+            "مكة",
+            "الرياض",
+            "المدينة"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "كم عدد ألوان قوس قزح؟",
+        image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "5",
+            "6",
+            "7",
+            "8"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "أي من هذه الحيوانات يستطيع الطيران؟",
+        image: "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "الحصان",
+            "البطريق",
+            "النسر",
+            "الفيل"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "ما هو أسرع حيوان بري؟",
+        image: "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "الفهد",
+            "الأسد",
+            "الغزال",
+            "الحصان"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "كم عدد أشهر السنة؟",
+        image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "10",
+            "11",
+            "12",
+            "13"
+        ],
+        correct: 2
+    },
+
+    {
+        question: "ما البحر الذي يفصل بين السعودية ومصر؟",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "البحر المتوسط",
+            "البحر الأحمر",
+            "بحر العرب",
+            "الخليج العربي"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "أي كوكب يُعرف بالكوكب الأحمر؟",
+        image: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1000&q=80",
+        answers: [
+            "الزهرة",
+            "المشتري",
+            "المريخ",
+            "عطارد"
+        ],
+        correct: 2
+    }
+
+];
+
+
+let currentQuestion = 0;
+let score = 0;
+let timer;
+let timeLeft = 15;
+
+const startScreen = document.getElementById("startScreen");
+const quizBox = document.getElementById("quizBox");
+const resultScreen = document.getElementById("resultScreen");
+
+const questionNumber = document.getElementById("questionNumber");
+const scoreElement = document.getElementById("score");
+const questionElement = document.getElementById("question");
+const answersElement = document.getElementById("answers");
+const questionImage = document.getElementById("questionImage");
+const progressBar = document.getElementById("progressBar");
+const timerElement = document.getElementById("timer");
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+
+function startQuiz() {
+
+    startScreen.style.display = "none";
+    quizBox.style.display = "block";
+
+    music.play().catch(() => {});
+
+    showQuestion();
+}
+
+
+function showQuestion() {
+
+    clearInterval(timer);
+
+    const q = questions[currentQuestion];
+
+    questionNumber.textContent = currentQuestion + 1;
+    scoreElement.textContent = score;
+
+    questionElement.textContent = q.question;
+
+    questionImage.src = q.image;
+
+    progressBar.style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    answersElement.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answersElement.appendChild(button);
+
+    });
+
+    startTimer();
+}
+
+
+function startTimer() {
+
+    timeLeft = 15;
+    timerElement.textContent = timeLeft;
+
+    timer = setInterval(() => {
+
+        timeLeft--;
+
+        timerElement.textContent = timeLeft;
+
+        if(timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            disableAnswers();
+
+            setTimeout(nextQuestion, 1000);
+
+        }
+
+    }, 1000);
+}
+
+
+function checkAnswer(selected, button) {
+
+    clearInterval(timer);
+
+    const correct = questions[currentQuestion].correct;
+
+    disableAnswers();
+
+    if(selected === correct) {
+
+        button.classList.add("correct");
+
+        score++;
+
+        scoreElement.textContent = score;
+
+        createConfetti();
+
+    } else {
+
+        button.classList.add("wrong");
+
+        const buttons =
+            document.querySelectorAll(".answer");
+
+        buttons[correct].classList.add("correct");
+
+    }
+
+    setTimeout(nextQuestion, 1200);
+}
+
+
+function disableAnswers() {
+
+    document.querySelectorAll(".answer")
+        .forEach(button => {
+            button.disabled = true;
+        });
+
+}
+
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if(currentQuestion >= questions.length) {
+
+        showResult();
+
+    } else {
+
+        showQuestion();
+
+    }
+
+}
+
+
+function showResult() {
+
+    quizBox.style.display = "none";
+    resultScreen.style.display = "block";
+
+    document.getElementById("finalScore")
+        .textContent = score;
+
+    const message =
+        document.getElementById("resultMessage");
+
+    const icon =
+        document.getElementById("resultIcon");
+
+    if(score === 10) {
+
+        icon.textContent = "🏆";
+        message.textContent =
+            "أسطورة المسابقات! إجابات كاملة 🔥";
+
+    } else if(score >= 8) {
+
+        icon.textContent = "🥇";
+        message.textContent =
+            "ممتاز جدًا! أداء عائلي رائع 👏";
+
+    } else if(score >= 5) {
+
+        icon.textContent = "🥈";
+        message.textContent =
+            "أداء جميل! المرة القادمة نكسر الرقم 💪";
+
+    } else {
+
+        icon.textContent = "😄";
+        message.textContent =
+            "المهم المتعة والضحك! حاول مرة ثانية 😂";
+
+    }
+
+    createConfetti();
+
+}
+
+
+function createConfetti() {
+
+    for(let i = 0; i < 35; i++) {
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.background =
+            ["#ff5252","#ffd740","#40c4ff",
+             "#69f0ae","#e040fb"]
+             [Math.floor(Math.random() * 5)];
+
+        confetti.style.animationDuration =
+            (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 4000);
+
+    }
+
+}
+
+
+function toggleMusic() {
+
+    if(music.paused) {
+
+        music.play();
+
+        musicBtn.textContent = "🔊";
+
+    } else {
+
+        music.pause();
+
+        musicBtn.textContent = "🔇";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
